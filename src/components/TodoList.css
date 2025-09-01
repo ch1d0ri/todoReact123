@@ -1,0 +1,197 @@
+/* TodoList.css */
+
+/* Контейнер всего компонента: позволяет сжиматься внутри чужого flex */
+.TodoList-container {
+  min-width: 0;
+}
+
+/* Список задач */
+.TodoList {
+  list-style: none;
+  padding: 0;
+  min-width: 0;
+}
+
+/* Кнопка очистки выполненных */
+.TodoList-clear {
+  padding: 8px 16px;
+  margin-bottom: 20px;
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--secondary-text-color);
+  transition: all 0.3s ease;
+}
+.TodoList-clear:hover {
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background-color: var(--accent-color);
+}
+
+/* Элемент списка */
+.TodoList-item {
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: var(--background-color);
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.TodoList-item:hover {
+  transform: translateX(5px);
+}
+
+/* Кастомный чекбокс */
+.TodoList-checkbox-container {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+.TodoList-checkbox {
+  opacity: 0;
+  position: absolute;
+}
+.TodoList-custom-checkbox {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--accent-color);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  background-color: transparent;
+}
+.TodoList-checkbox:checked + .TodoList-custom-checkbox::after {
+  content: '✔';
+  font-size: 14px;
+  color: white;
+}
+.TodoList-checkbox:checked + .TodoList-custom-checkbox {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+/* Режим просмотра: чекбокс + текст */
+.TodoList-view-mode {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Текст задачи */
+.TodoList-text {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  font-size: 16px;
+  /* Для многоточия на десктопе */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 4rem;
+  line-height: 1.5;
+  max-width: calc(100% - 100px);
+}
+.TodoList-text.completed {
+  color: var(--secondary-color);
+  text-decoration: line-through;
+}
+
+/* Кнопки действий */
+.TodoList-actions {
+  display: flex;
+  gap: 10px;
+}
+.TodoList-action-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  transition: color 0.3s ease;
+  /* Увеличиваем сенсорную зону на мобильных */
+  padding: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.TodoList-action-button img {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+.TodoList-action-button:hover {
+  transform: scale(1.2);
+}
+
+/* Режим редактирования */
+.TodoList-edit-mode {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.TodoList-edit-input {
+  flex: 1;
+  padding: 8px;
+  border: 2px solid var(--accent-color);
+  border-radius: 5px;
+  font-size: 16px;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+.TodoList-save-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  color: var(--accent-color);
+}
+.TodoList-save-button:hover {
+  transform: scale(1.2);
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  /* Элемент списка: перенос flex-элементов с gap */
+  .TodoList-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  /* Порядок элементов: чекбокс → текст → кнопки */
+  .TodoList-checkbox-container {
+    order: 1;
+    flex: none;
+  }
+  .TodoList-text {
+    order: 2;
+    flex: 1 1 auto;
+    width: 100%;
+    word-break: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    white-space: normal;
+    line-height: 1.4;
+    max-width: 100%;
+  }
+  .TodoList-actions {
+    order: 3;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+}

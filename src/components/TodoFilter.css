@@ -1,0 +1,46 @@
+.TodoFilter{
+    display: flex;
+    gap:10px;
+    margin-bottom: 20px;
+}
+@media (max-width: 768px) {
+    .TodoFilter {
+      flex-direction: column; /* Вертикальное расположение */
+      align-items: flex-start;
+    }
+  
+    .TodoFilter-button {
+      width: 100%; /* Кнопки занимают всю ширину */
+      text-align: center;
+    }
+  }
+.TodoFilter-button{
+    padding: 8px 16px;
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--secondary-text-color);
+    transition: all 0.3s ease;
+}
+.TodoFilter-button.active{
+    background-color: var(--accent-color);
+    color:white;
+    border-color: var(--accent-color)
+}
+.TodoFilter-button:hover{
+    border-color: var(--accent-color);
+}
+[data-theme="dark"] .TodoFilter-button {
+    color: var(--secondary-text-color); /* Светлый серый для неактивных кнопок */
+  }
+  
+  [data-theme="dark"] .TodoFilter-button.active {
+    background-color: var(--accent-color); /* Синий фон для активной кнопки */
+    color: white; /* Белый текст для активной кнопки */
+  }
+  .TodoFilter-button:hover {
+    transform: scale(1.05); /* Легкое увеличение */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Тень для эффекта "выпуклости" */
+  }
